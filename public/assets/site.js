@@ -6,7 +6,14 @@ var $=function(s,c){return (c||document).querySelector(s)};
 var $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
 var naira=function(n){return '₦'+Math.round(n).toLocaleString('en-NG')};
 var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-function wa(text){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank','noopener')}
+function wa(text){
+  var u='https://wa.me/'+WA+'?text='+encodeURIComponent(text),w=null;
+  try{w=window.open(u,'_blank');if(w){try{w.opener=null}catch(e){}}}catch(e){}
+  if(!w){
+    if(window.self===window.top){location.href=u}
+    else{try{window.top.location.href=u}catch(e){if(typeof toast==='function')toast('WhatsApp cannot open inside a preview frame. Open the live site to send.')}}
+  }
+}
 window.MFV={wa:wa,naira:naira};
 
 /* ---------- image slots: drop files into assets/img/<name>.(webp|jpg|png) ---------- */
@@ -173,6 +180,7 @@ window.addEventListener('storage',function(e){if(e.key==='mfv-cart'){cart=store.
     });
     meta.textContent=shown+' of '+cards.length+' dishes'+(cat!=='all'?' in '+$('.chipf[aria-pressed=true]').dataset.label:'')+(q?' matching “'+q+'”':'');
     emptyEl.hidden=shown>0;
+    var rc=$('#riceCover');if(rc)rc.hidden=(cat!=='rice');
     if(window.__animateCards)window.__animateCards(grid);
   }
   $$('.chipf').forEach(function(b){
@@ -271,9 +279,10 @@ window.addEventListener('storage',function(e){if(e.key==='mfv-cart'){cart=store.
 (function(){
   var gal=$('#gallery');if(!gal)return;
   var items=$$('.gi',gal),lb=$('#lb'),cur=0,vis=[],last=null;
-  $$('.chipf').forEach(function(b){
+  var chips=$$('.chipf',gal.closest('.wrap')||document);
+  chips.forEach(function(b){
     b.onclick=function(){
-      $$('.chipf').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
       items.forEach(function(i){i.classList.toggle('hide',b.dataset.cat!=='all'&&i.dataset.cat!==b.dataset.cat)});
       if(window.__animateCards)window.__animateCards(gal,'.gi');
     };
@@ -281,7 +290,7 @@ window.addEventListener('storage',function(e){if(e.key==='mfv-cart'){cart=store.
   function list(){vis=items.filter(function(i){return !i.classList.contains('hide')})}
   function show(i){
     list();cur=(i+vis.length)%vis.length;var it=vis[cur],ph=$('.ph',it);
-    var slot=$('#lbSlot');slot.setAttribute('data-img',ph.getAttribute('data-img'));slot.className='ph r43';slot.innerHTML='<span class="ph-label"></span>';
+    var slot=$('#lbSlot');slot.setAttribute('data-img',ph.getAttribute('data-img'));slot.className='ph '+((ph.className.match(/\br\d+\b/)||['r43'])[0]);slot.innerHTML='<span class="ph-label"></span>';
     $('.ph-label',slot).textContent=it.dataset.cap;
     var src=$('img',ph);if(src){var c=new Image();c.src=src.src;c.alt=src.alt;slot.appendChild(c);slot.classList.add('has-img')}
     $('#lbCap').textContent=it.dataset.cap;$('#lbCount').textContent=(cur+1)+' / '+vis.length;
@@ -400,7 +409,13 @@ var y=$('#year');if(y)y.textContent=new Date().getFullYear();
       marquee.addEventListener('pointerleave',function(){if(mtween&&!paused)mtween.resume()});
       toggle.addEventListener('click',function(){paused=!paused;toggle.textContent=paused?'Play':'Pause';toggle.setAttribute('aria-pressed',paused?'true':'false');if(mtween)paused?mtween.pause():mtween.resume()});
     }
-    return function(){if(mtween)mtween.kill()};
+    var ways=document.getElementById('ways');
+    if(ways){
+      var wt=ways.querySelector('.ways-track');ways.classList.add('pin');
+      var dist=function(){return Math.max(0,wt.scrollWidth-window.innerWidth)};
+      gsap.to(wt,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:ways,start:'top top+=76',end:function(){return '+='+dist()},pin:true,scrub:.6,invalidateOnRefresh:true,anticipatePin:1}});
+    }
+    return function(){if(mtween)mtween.kill();if(ways)ways.classList.remove('pin')};
   });
   mm.add('(prefers-reduced-motion: reduce)',function(){if(marquee)marquee.classList.add('static')});
 })();
