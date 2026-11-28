@@ -39,7 +39,7 @@ def head(title, desc, extra=''):
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.v3.css">
 {extra}</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{SYMS}</defs></svg>
@@ -85,7 +85,7 @@ def footer():
 </form></aside>
 <script src="assets/gsap.min.js"></script>
 <script src="assets/ScrollTrigger.min.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/site.v3.js"></script>
 </body></html>
 '''
 
@@ -417,8 +417,8 @@ def notfound():
 # ---------------- build ----------------
 def build():
     css = (HERE / 'base.css').read_text() + (HERE / 'extra.css').read_text()
-    (OUT / 'assets/site.css').write_text(css)
-    shutil.copy(HERE / 'site.js', OUT / 'assets/site.js')
+    (OUT / 'assets/site.v3.css').write_text(css)
+    shutil.copy(HERE / 'site.js', OUT / 'assets/site.v3.js')
     for f in (home, menu, cakes, catering, gallery, about, contact, notfound):
         f()
     # image checklist
