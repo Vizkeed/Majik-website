@@ -65,19 +65,11 @@ def footer():
     ln = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
     return f'''</main>
 <footer class="footer"><div class="wrap">
-<div><span class="logo-card"><img src="assets/img/logo-full.webp" alt="Majikfingaz Food Villa" width="240" height="120"></span>
-<p class="tagline">Savor tradition</p>
-<p style="margin-top:10px;max-width:26em">Nigerian meals, handcrafted cakes and professional event catering, made with passion in Olodi, Apapa and served across Lagos.</p></div>
-<div><h3>Explore</h3><ul>{ln}</ul></div>
-<div><h3>Visit and contact</h3><ul>
-<li>111 Oba Olu-Iwa Road (111 Kirikiri Road), near Wilmer Bus Stop, Olodi, Apapa, Lagos</li>
-<li><a href="tel:+2348060020861">+234 806 002 0861</a></li>
-<li><a href="tel:+2349053622980">+234 905 362 2980</a></li>
-<li><a href="https://www.instagram.com/majikfingaz_catering" rel="noopener" target="_blank">Instagram @Majikfingaz_catering</a></li>
-<li>Mon to Sat 9am to 9pm<br>Sun 12pm to 8pm</li></ul></div>
-<p class="legal">&copy; <span id="year">2026</span> Majikfingaz Food Villa. All rights reserved. Crafted with flavour in Lagos, Nigeria.</p>
+<a class="logo-card" href="index.html" aria-label="Majikfingaz Food Villa home"><img src="assets/img/logo-full.webp" alt="Majikfingaz Food Villa" width="240" height="120"></a>
+<nav aria-label="Footer"><ul>{ln}</ul></nav>
+<p class="legal">&copy; <span id="year">2026</span> Majikfingaz Food Villa. All rights reserved.</p>
 </div></footer>
-<div class="order-bar"><a class="btn btn-amber" href="https://wa.me/2348060020861?text=Hello%20Majikfingaz%20Food%20Villa" target="_blank" rel="noopener">{ic('chat')}Order on WhatsApp</a></div>
+<a class="wa-float" href="https://wa.me/2348060020861?text=Hello%20Majikfingaz%20Food%20Villa" target="_blank" rel="noopener" aria-label="Order on WhatsApp">{ic('chat')}<span>Order on WhatsApp</span></a>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle">
 <div class="dr-head"><h2 id="drTitle">Your order</h2><button class="x" id="drClose" type="button" aria-label="Close order">{ic('x')}</button></div>
@@ -115,7 +107,7 @@ DISHES = [
  ('pounded-yam', 'soups', 'Pounded Yam', 1000, 'Smooth, freshly pounded yam, the perfect partner for any soup.', 'pounded-yam', 'e'),
  ('chicken', 'proteins', 'Peppered Chicken', 2800, 'Grilled chicken tossed in a fiery pepper glaze with onions and green pepper.', 'chicken', 'f'),
  ('asun', 'proteins', 'Asun (Peppered Goat Meat)', 4200, 'Smoked goat meat tossed with scotch bonnet, onions and a squeeze of lime.', 'asun', 'a'),
- ('coconut-rice', 'special', 'Coconut Rice & Grilled Fish', 6500, 'Fragrant coconut rice served with a whole grilled fish and fresh salad.', 'coconut-rice', 'b'),
+ ('coconut-rice', 'rice', 'Coconut Rice & Grilled Fish', 6500, 'Fragrant coconut rice served with a whole grilled fish and fresh salad.', 'coconut-rice', 'b'),
  ('small-chops', 'snacks', 'Small Chops Platter', 5000, 'Puff puff, spring rolls, samosas, peppered gizzard and chicken skewers.', 'small-chops', 'c'),
  ('puff-puff', 'snacks', 'Puff Puff (10 pieces)', 1200, 'Golden, airy puff puff fried fresh to order.', 'puff-puff', 'd'),
  ('meat-pie', 'snacks', 'Meat Pie (2 pieces)', 1500, 'Flaky pastry filled with seasoned minced beef, potato and carrot.', 'meat-pie', 'e'),
@@ -144,7 +136,7 @@ def home():
              'Nigerian meals cooked daily, handcrafted cakes and event catering across Lagos. Order on WhatsApp from Majikfingaz Food Villa, 111 Oba Olu-Iwa Road, Olodi, Apapa.',
              '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Majikfingaz Food Villa","servesCuisine":"Nigerian","telephone":"+2348060020861","address":{"@type":"PostalAddress","streetAddress":"111 Oba Olu-Iwa Road, Olodi","addressLocality":"Apapa","addressRegion":"Lagos","addressCountry":"NG"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"20:00"}],"sameAs":["https://www.instagram.com/majikfingaz_catering"]}</script>\n')
     b = header('index.html') + f'''
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="hero-bg" aria-hidden="true"><img src="assets/img/hero-bg.webp" alt="" fetchpriority="high" decoding="async"></div><div class="wrap">
 <div><span class="status" data-status role="status">{'<i></i>'}<span class="t">Checking hours</span></span>
 <h1 class="display">Savor the tradition of Nigerian food</h1>
 <p class="lede">Nigerian meals cooked daily, cakes made to order and celebration catering across Lagos. Order straight to our WhatsApp and we confirm within minutes.</p>
@@ -160,12 +152,12 @@ def home():
 <li>{ic('cake')}<div>Cakes made to order<span>Best ordered 48 hours ahead</span></div></li></ul></section>
 <div class="marquee" id="marquee" aria-label="Dishes we cook"><div class="marquee-track"><ul class="marquee-group">{mi}</ul><ul class="marquee-group" aria-hidden="true">{mi}</ul></div><button class="marquee-toggle" id="marqueeToggle" type="button" aria-pressed="false">Pause</button></div>
 
-<section class="section"><div class="wrap">
-<div class="sec-head"><h2 class="display">Three ways to enjoy Majikfingaz</h2><p>A table full of Nigerian favourites, a cake worth celebrating with, or a full catering service for the people you love.</p></div>
-<div class="trio">
-<a class="tile" href="menu.html">{slot('tile-meals', 'Nigerian meals photo', 'A spread of Nigerian meals', 'r43', 'b')}<div class="tbody"><span class="num">01</span><h3>Nigerian Meals</h3><p>Delicious Nigerian meals prepared with passion, flavour and quality ingredients.</p><span class="go">Explore our menu {ic('arrow')}</span></div></a>
-<a class="tile" href="cakes.html">{slot('tile-cakes', 'Celebration cake photo', 'A celebration cake from Majikfingaz', 'r43', 'c')}<div class="tbody"><span class="num">02</span><h3>Cakes &amp; Pastries</h3><p>Beautifully crafted cakes and delightful pastries made to bring sweetness to every celebration.</p><span class="go">Build your cake {ic('arrow')}</span></div></a>
-<a class="tile" href="catering.html">{slot('tile-catering', 'Catering table photo', 'A catering table set for an event', 'r43', 'd')}<div class="tbody"><span class="num">03</span><h3>Event Catering</h3><p>Professional food catering for weddings, celebrations, corporate functions and special occasions.</p><span class="go">Plan your event {ic('arrow')}</span></div></a>
+<section class="section ways" id="ways"><div class="wrap">
+<div class="sec-head"><h2 class="display">Three ways to enjoy Majikfingaz</h2><p>A table full of Nigerian favourites, a cake worth celebrating with, or a full catering service for the people you love.</p></div></div>
+<div class="ways-viewport"><div class="ways-track">
+<a class="tcard" href="menu.html">{slot('food-turkey-wings', 'Nigerian meals photo', 'Grilled turkey wings with jollof rice and salad', 'r45', 'b', 'tfill')}<span class="tshade"></span><div class="tcbody"><span class="num">01</span><h3>Nigerian Meals</h3><p>Delicious Nigerian meals prepared with passion, flavour and quality ingredients.</p><span class="btn btn-amber btn-sm">Explore our menu {ic('arrow')}</span></div></a>
+<a class="tcard" href="cakes.html">{slot('cake-wedding', 'Celebration cake photo', 'A three-tier celebration cake with gold leaf', 'r34', 'c', 'tfill')}<span class="tshade"></span><div class="tcbody"><span class="num">02</span><h3>Cakes &amp; Pastries</h3><p>Beautifully crafted cakes and delightful pastries made to bring sweetness to every celebration.</p><span class="btn btn-amber btn-sm">Build your cake {ic('arrow')}</span></div></a>
+<a class="tcard" href="catering.html">{slot('setup-purple-florals', 'Catering table photo', 'A purple and white floral table set for an event', 'r34', 'd', 'tfill')}<span class="tshade"></span><div class="tcbody"><span class="num">03</span><h3>Event Catering</h3><p>Professional food catering for weddings, celebrations, corporate functions and special occasions.</p><span class="btn btn-amber btn-sm">Plan your event {ic('arrow')}</span></div></a>
 </div></div></section>
 
 <section class="section" style="background:var(--plum-tint)"><div class="wrap">
@@ -184,6 +176,13 @@ def home():
     write('index.html', h + b)
 
 # ---------------- MENU ----------------
+STRIP = [
+ ('small-chops', 'food', 'Small chops boxes with wings, spring rolls and puff puff', 'r43'), ('soup-egusi', 'food', 'Egusi soup with ugu leaves', 'r23'),
+ ('snack-boxes-2', 'food', 'Small chops boxes with cucumber and pepper sauce', 'r34'), ('soup-jollof-tubs', 'food', 'Soups and jollof rice packed for delivery', 'r45'),
+ ('snack-trays-skewers', 'food', 'Small chops trays with skewers and spring rolls', 'r11'), ('snack-spring-rolls', 'food', 'Spring rolls, samosas and peppered chicken', 'r45'),
+ ('pastry-trays', 'food', 'Pastries and buns in foil trays', 'r45'), ('snack-boxes-1', 'food', 'Boxed small chops ready for delivery', 'r11'),
+ ('pastry-sandwiches', 'food', 'Sandwiches and pastries in foil trays', 'r45'),
+]
 def menu():
     chips = ''.join(f'<button class="chipf" type="button" data-cat="{c}" data-label="{l}" aria-pressed="{"true" if c == "all" else "false"}">{l}</button>' for c, l in CATS)
     h = head('Menu | Majikfingaz Food Villa', 'Browse the Majikfingaz Food Villa menu: party jollof, egusi, asun, small chops and more. Add to your order and send it on WhatsApp.')
@@ -194,11 +193,14 @@ def menu():
 <div class="chips" role="group" aria-label="Filter by category">{chips}</div></div></div>
 <section class="section" style="padding-top:36px"><div class="wrap">
 <div class="result-meta"><span id="resultMeta" aria-live="polite"></span><span>Prices in naira</span></div>
+<figure class="cat-cover" id="riceCover" hidden>{slot('rice-cover', 'Rice cover photo', 'Jollof rice, fried rice and a crispy chicken drumstick on a plate', 'r43', 'a', 'tfill')}<figcaption><span class="kicker">Rice</span><h2>Jollof, fried rice and coconut rice</h2><p>Cooked fresh in big pots, the way a Nigerian party should taste.</p></figcaption></figure>
 <div class="cards" id="dishGrid">{''.join(dish_card(d) for d in DISHES)}</div>
 <div class="empty" id="noResults" hidden><h3>Nothing matches that yet</h3><p>Try another word, or clear the filters to see the whole menu.</p><p style="margin-top:16px"><button class="btn btn-plum btn-sm" id="clearFilters" type="button">Clear filters</button></p></div>
 <p class="menu-note">Cakes and catering orders are best placed 48 hours ahead. Looking for something not listed? Message us on WhatsApp and ask.</p>
 </div></section>
-''' + footer()
+<section class="section" style="background:var(--plum-tint)"><div class="wrap"><div class="sec-head"><h2 class="display">Small chops, soups and pastries</h2><p>A closer look at what comes out of our kitchen. Tap any photo to see it larger.</p></div>
+<div class="masonry" id="gallery">{gi_items(STRIP)}</div></div></section>
+''' + lightbox() + footer()
     write('menu.html', h + b)
 
 # ---------------- CAKES ----------------
@@ -228,9 +230,9 @@ def cakes():
         ('pie-tray', 'Meat Pie Tray (12 pieces)', 'Pastries', 'A party tray of our golden meat pies, baked fresh on the day.', 9000, 'd', 'pie-tray'),
         ('puff-pack', 'Puff Puff Party Pack', 'Pastries', 'Fifty pieces of warm puff puff, perfect for sharing.', 6000, 'e', 'puff-pack'),
     ]
-    rc = ''.join(f'''<article class="card">{slot(s, n, n + ' from Majikfingaz', 'r43', p)}<div class="card-body"><span class="kicker">{k}</span><h3>{n}</h3><p>{d}</p>
+    rc = ''.join(f'''<article class="card">{slot(s, n, n + ' from Majikfingaz', 'r34', p)}<div class="card-body"><span class="kicker">{k}</span><h3>{n}</h3><p>{d}</p>
 <div class="card-foot"><span class="price">{naira(pr)}</span><button class="btn btn-plum btn-sm" type="button" data-quick data-id="{i}" data-name="{n}" data-price="{pr}" aria-label="Add {n} to order">{ic('plus')}Add</button></div></div></article>''' for s, n, k, d, pr, p, i in ready)
-    rc += f'''<article class="card">{slot('cake-wedding', 'Gold Leaf Wedding Cake', 'Three-tier gold leaf wedding cake', 'r43', 'f')}<div class="card-body"><span class="kicker">Custom cake</span><h3>Gold Leaf Wedding Cake</h3><p>Three tiers of vanilla and red velvet finished with edible gold leaf. Made to your event, so we quote it together.</p>
+    rc += f'''<article class="card">{slot('cake-wedding', 'Gold Leaf Wedding Cake', 'Three-tier wedding cake with gold leaf and spun sugar', 'r34', 'f')}<div class="card-body"><span class="kicker">Custom cake</span><h3>Gold Leaf Wedding Cake</h3><p>Three tiers of vanilla and red velvet finished with edible gold leaf. Made to your event, so we quote it together.</p>
 <div class="card-foot"><span class="price">from {naira(180000)}</span><a class="btn btn-line btn-sm" target="_blank" rel="noopener" href="https://wa.me/2348060020861?text={'Hello%20Majikfingaz%20Food%20Villa%2C%20I%27d%20like%20a%20quote%20for%20a%20wedding%20cake.'}">Get a quote</a></div></div></article>'''
     b = header('cakes.html') + phero('Cakes made to celebrate', 'Design your cake below, add a message, and we will confirm the details and final price with you on WhatsApp. Best ordered 48 hours ahead.', 'Cakes &amp; pastries', slot('cakes-hero', 'Cakes hero photo', 'A Majikfingaz celebration cake', 'r11', 'c', eager=True)) + f'''
 <section class="section cakes"><div class="wrap">
@@ -259,6 +261,25 @@ def cakes():
     write('cakes.html', h + b)
 
 # ---------------- CATERING ----------------
+CATPICS = [
+ ('catering-spread', 'food', 'Buffet table with gold chafing dishes', 'r43'), ('setup-purple-florals', 'events', 'Purple and white floral table setting', 'r34'),
+ ('food-party-trays', 'food', 'Party trays of jollof, egusi, stews and pastries', 'r11'), ('tile-catering', 'events', 'Our team with jollof, fried rice and grilled chicken', 'r43'),
+ ('food-turkey-wings', 'food', 'Grilled turkey wings with jollof and salad', 'r45'), ('setup-red-roses', 'events', 'Long table with red roses and white flowers', 'r43'),
+ ('catering-chafing', 'food', 'Fried rice and jollof in gold chafing dishes', 'r43'), ('setup-purple-hoop', 'events', 'Purple rose centrepieces on gold hoops', 'r34'),
+ ('food-jollof-boxes', 'food', 'Jollof rice and chicken in take-away boxes', 'r34'), ('setup-stage', 'events', 'Stage backdrop with flowers and a cream sofa', 'r32'),
+ ('food-skewers', 'food', 'Peppered meat skewers on noodles', 'r45'), ('setup-gold-chairs', 'events', 'Lilac tables with gold chairs', 'r11'),
+ ('food-fried-jollof', 'food', 'Fried rice, jollof rice and plantain', 'r45'), ('setup-tent', 'events', 'Marquee with chandeliers and floral stands', 'r34'),
+ ('food-fish-plates', 'food', 'Fried fish plates with side bowls', 'r45'), ('team-serving', 'events', 'Our team serving at an event', 'r32'),
+ ('food-ofada', 'food', 'Ofada rice and stew packs', 'r11'), ('setup-heart-throne', 'events', 'Heart-shaped seat with purple roses', 'r34'),
+ ('catering-team', 'events', 'The Majikfingaz catering team', 'r43'),
+]
+def gi_items(items):
+    return ''.join(f'<button class="gi" type="button" data-cat="{c}" data-cap="{E(cap)}" aria-label="Open photo: {E(cap)}">{slot(s, cap, cap, r, "abcdef"[i % 6])}<span class="cap">{E(cap)}</span></button>' for i, (s, c, cap, r) in enumerate(items))
+def lightbox():
+    return f'''<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close photo">{ic('x')}</button>
+<button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">{ic('left')}</button><button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">{ic('right')}</button>
+<div class="lb-in"><div class="ph r43 pat-a" id="lbSlot"></div><div class="lb-cap"><b id="lbCap"></b><span id="lbCount"></span></div></div></div>'''
+
 def catering():
     h = head('Event Catering in Lagos | Majikfingaz Food Villa', 'Wedding, birthday, corporate and private-dinner catering across Lagos by Majikfingaz Food Villa. Plan quantities and request a quote on WhatsApp.')
     chk = ''.join(f'<label><input type="checkbox" name="item" value="{v}"{" checked" if c else ""}><span>{t}<small>{s}</small></span></label>' for v, t, s, c in
@@ -272,6 +293,8 @@ def catering():
 <section class="section"><div class="wrap">
 <div class="sec-head"><h2 class="display">Catering for every kind of gathering</h2><p>Tell us the occasion and we build a menu around it. Cooking, delivery, setup and service across Lagos.</p></div>
 <div class="pkg">{pkh}</div></div></section>
+<section class="section" style="background:var(--plum-tint)"><div class="wrap"><div class="sec-head"><h2 class="display">Catering in pictures</h2><p>Real trays, real tables and the team behind them. Tap any photo to see it larger.</p></div>
+<div class="masonry" id="gallery">{gi_items(CATPICS)}</div></div></section>
 <section class="catering"><div class="band pat-b" aria-hidden="true"></div>
 <div class="wrap grid"><div><h2 class="display">How much food will you need?</h2>
 <p class="lede">Slide to your guest count and choose what you would like to serve. You get a planning guide for quantities, then send it to us as a quote request.</p>
@@ -283,19 +306,37 @@ def catering():
 <div class="out" id="estOut" aria-live="polite"></div>
 <div class="row2"><div class="field"><label for="eDate">Event date</label><input id="eDate" name="date" type="date" class="txt"></div><div class="field"><label for="eArea">Venue or area</label><input id="eArea" name="area" class="txt" placeholder="Ikoyi, Lagos"></div></div>
 <button class="btn btn-amber" type="submit">{ic('chat')}Request a quote on WhatsApp</button></form></div></section>
-''' + footer()
+''' + lightbox() + footer()
     write('catering.html', h + b)
 
 # ---------------- GALLERY ----------------
-GAL = [
- ('jollof', 'food', 'Party jollof with plantain', 'r43', 'a'), ('cake-chocolate', 'cakes', 'Signature chocolate cake', 'r45', 'b'),
+NONCAKE = [
+ ('jollof', 'food', 'Party jollof with plantain', 'r43', 'a'),
  ('event-wedding', 'events', 'A wedding table set for guests', 'r32', 'c'), ('asun', 'food', 'Smoky asun with onions and lime', 'r11', 'd'),
- ('small-chops', 'food', 'Small chops platter', 'r43', 'e'), ('cake-redvelvet', 'cakes', 'Red velvet dream cake', 'r11', 'f'),
- ('event-corporate', 'events', 'Corporate lunch service', 'r43', 'a'), ('egusi', 'food', 'Egusi soup and pounded yam', 'r45', 'b'),
- ('cake-wedding', 'cakes', 'Gold leaf wedding cake', 'r45', 'c'), ('puff-puff', 'food', 'Puff puff fried to order', 'r11', 'd'),
- ('kitchen', 'events', 'In the kitchen at Olodi', 'r32', 'e'), ('cake-strawberry', 'cakes', 'Strawberry cream cake', 'r43', 'f'),
- ('coconut-rice', 'food', 'Coconut rice with grilled fish', 'r43', 'a'), ('event-birthday', 'events', 'A birthday celebration spread', 'r11', 'b'),
+ ('small-chops', 'food', 'Small chops platter', 'r43', 'e'), ('event-corporate', 'events', 'Corporate lunch service', 'r43', 'a'),
+ ('egusi', 'food', 'Egusi soup', 'r43', 'b'), ('puff-puff', 'food', 'Puff puff fried to order', 'r11', 'd'),
+ ('kitchen', 'events', 'In the kitchen at Olodi', 'r32', 'e'), ('coconut-rice', 'food', 'Coconut rice with grilled fish', 'r43', 'a'),
+ ('event-birthday', 'events', 'A birthday celebration spread', 'r11', 'b'),
 ]
+CAKES = [
+ ('cakes-hero', 'Three-tier wedding cake with fresh flowers', 'r11'), ('cake-chocolate', 'Black and gold crown birthday cake', 'r34'),
+ ('cake-mr-mrs', 'Mr and Mrs wedding cake with ruffles', 'r45'), ('cake-pillow', 'Traditional wedding pillow cake with coral beads', 'r11'),
+ ('cake-redvelvet', 'Cream drip cake with red roses', 'r34'), ('cake-spongebob', 'Children\'s character birthday cake', 'r23'),
+ ('cake-wedding', 'Three-tier cake with gold leaf and spun sugar', 'r34'), ('cake-yam-spread', 'Sculpted yam, palm fruit and calabash cake', 'r11'),
+ ('cake-red-gold-tiers', 'Red and gold wedding cake with roses', 'r11'), ('cake-mom-birthday', 'Birthday cake for Mom with gold accents', 'r23'),
+ ('cake-palm-tiers', 'Palm tree and tree bark wedding cake', 'r34'), ('cake-butterfly-drip', 'Chocolate drip cake with butterfly topper', 'r11'),
+ ('cake-strawberry', 'Strawberry birthday cake', 'r34'), ('cake-gold-fabulous', 'Gold leaf cake with a butterfly', 'r45'),
+ ('tile-cakes', 'Unicorn and gold ball celebration cakes', 'r43'), ('cake-best-thing', 'Two-tier cake with fresh flowers', 'r34'),
+ ('cake-calabash-gold', 'Gold calabash and coral beads cake', 'r11'), ('cake-calabash-clay', 'Traditional calabash wedding cake', 'r45'),
+]
+GAL = []
+_n = list(NONCAKE)
+for i, (k, cap, r) in enumerate(CAKES):
+    GAL.append((k, 'cakes', cap, r, 'abcdef'[i % 6]))
+    if i % 2 == 1 and _n: GAL.append(_n.pop(0))
+GAL += _n
+GAL += [(k, c, cap, r, 'abcdef'[i % 6]) for i, (k, c, cap, r) in enumerate(CATPICS)]
+GAL += [(k, c, cap, r, 'abcdef'[i % 6]) for i, (k, c, cap, r) in enumerate(STRIP) if k != 'small-chops']
 def gallery():
     h = head('Gallery | Majikfingaz Food Villa', 'Plates, cakes and celebrations from Majikfingaz Food Villa, Apapa, Lagos.')
     chips = ''.join(f'<button class="chipf" type="button" data-cat="{c}" aria-pressed="{"true" if c == "all" else "false"}">{l}</button>' for c, l in [('all', 'All'), ('food', 'Food'), ('cakes', 'Cakes'), ('events', 'Events')])
@@ -321,7 +362,7 @@ def about():
 <p>Whether you are looking for a satisfying everyday meal or planning a memorable celebration, we are here to serve you with passion.</p>
 <p style="margin-top:28px"><a class="btn btn-plum" href="contact.html">Visit the villa</a></p>
 <div class="stats"><div><b data-count="7" data-suffix="">7</b><span>days a week, Sundays included</span></div><div><b data-count="3">3</b><span>specialties: meals, cakes, catering</span></div><div><b data-count="500" data-suffix="">500</b><span>guests and beyond at a wedding</span></div></div></div>
-{slot('about-kitchen', 'Kitchen or chef photo', 'The Majikfingaz kitchen team at work', 'r45', 'b')}</div></section>
+{slot('about-kitchen', 'Our chef', 'Our chef in the Majikfingaz kitchen', 'r45', 'b')}</div></section>
 <section class="section" style="background:var(--plum-tint)"><div class="wrap"><div class="sec-head"><h2 class="display">What we stand for</h2><p>Three promises we keep in the kitchen, every day.</p></div><div class="values">{vh}</div></div></section>
 <section class="cta"><div class="wrap"><h2 class="display">Taste it for yourself</h2><p>Order a meal today, or tell us about your next celebration.</p><div class="actions"><a class="btn btn-amber" href="menu.html">See the menu</a><a class="btn btn-ghost" href="catering.html">Plan catering</a></div></div></section>
 ''' + footer()
@@ -348,7 +389,7 @@ def contact():
 <button class="btn btn-amber" type="submit">{ic('chat')}Send on WhatsApp</button></form>
 <div><div class="mapcard"><div class="pat pat-b" aria-hidden="true"><div class="pin"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3" fill="#2B0F38"/></svg></div></div>
 <div class="mb"><h3>Majikfingaz Food Villa</h3><p>111 Oba Olu-Iwa Road, near Wilmer Bus Stop, Olodi, Apapa, Lagos.</p>
-<div class="btns"><a class="btn btn-amber btn-sm" href="{maps}" target="_blank" rel="noopener">{ic('pin')}Open in maps</a><a class="btn btn-ghost btn-sm" href="tel:+2348060020861">{ic('phone')}Call</a><a class="btn btn-ghost btn-sm" href="tel:+2349053622980">Call second line</a></div></div></div>
+<div class="btns"><a class="btn btn-amber btn-sm" href="{maps}" target="_blank" rel="noopener">{ic('pin')}Open in maps</a><a class="btn btn-ghost btn-sm" href="tel:+2348060020861">{ic('phone')}Call</a><a class="btn btn-ghost btn-sm" href="tel:+2349053622980">Call second line</a><a class="btn btn-ghost btn-sm" href="https://www.instagram.com/majikfingaz_catering" target="_blank" rel="noopener">Instagram</a></div></div></div>
 <div class="panel" style="margin-top:24px"><div class="ico">{ic('clock')}</div><h3>Opening hours</h3>
 <span class="status" data-status role="status" style="background:var(--leaf-tint);color:var(--plum-deep);align-self:flex-start"><i></i><span class="t">Checking hours</span></span>
 <dl class="hours"><div data-days="1,2,3,4,5,6"><dt>Monday to Saturday</dt><dd>9:00am to 9:00pm</dd></div><div data-days="0"><dt>Sunday</dt><dd>12:00pm to 8:00pm</dd></div></dl>
